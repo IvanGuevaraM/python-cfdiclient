@@ -2,19 +2,22 @@
 from .autenticacion import Autenticacion
 from .descargamasiva import DescargaMasiva
 from .fiel import Fiel
-from .solicitadescarga import SolicitaDescarga
+from .solicitadescargaEmitidos import SolicitaDescargaEmitidos
+from .solicitadescargaRecibidos import SolicitaDescargaRecibidos
+
 from .validacioncfdi import Validacion
 from .verificasolicituddescarga import VerificaSolicitudDescarga
 
 __all__ = [
-    'Autenticacion',
-    'DescargaMasiva',
-    'Fiel',
-    'SolicitaDescarga',
-    'Validacion',
-    'VerificaSolicitudDescarga',
+    "Autenticacion",
+    "DescargaMasiva",
+    "Fiel",
+    "SolicitaDescargaEmitidos",
+    "SolicitaDescargaRecibidos",
+    "Validacion",
+    "VerificaSolicitudDescarga",
 ]
 
-name = 'cfdiclient'
+name = "cfdiclient"
 
-version = '1.5.9'
+version = "2.0.0"

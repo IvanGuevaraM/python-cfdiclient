@@ -2,18 +2,18 @@
 from .webservicerequest import WebServiceRequest
 
 
-class SolicitaDescarga(WebServiceRequest):
+class SolicitaDescargaRecibidos(WebServiceRequest):
 
-    xml_name = 'solicitadescarga.xml'
+    xml_name = 'solicitadescargaRecibidos.xml'
     soap_url = 'https://cfdidescargamasivasolicitud.clouda.sat.gob.mx/SolicitaDescargaService.svc'
-    soap_action = 'http://DescargaMasivaTerceros.sat.gob.mx/ISolicitaDescargaService/SolicitaDescarga'
-    solicitud_xpath = 's:Body/des:SolicitaDescarga/des:solicitud'
-    result_xpath = 's:Body/SolicitaDescargaResponse/SolicitaDescargaResult'
+    soap_action = 'http://DescargaMasivaTerceros.sat.gob.mx/ISolicitaDescargaService/SolicitaDescargaRecibidos'
+    solicitud_xpath = 's:Body/des:SolicitaDescargaRecibidos/des:solicitud'
+    result_xpath = 's:Body/SolicitaDescargaRecibidosResponse/SolicitaDescargaRecibidosResult'
 
     def solicitar_descarga(
         self, token, rfc_solicitante, fecha_inicial, fecha_final,
         rfc_emisor=None, rfc_receptor=None, tipo_solicitud='CFDI',
-        tipo_comprobante=None, estado_comprobante=None,
+        tipo_comprobante=None, estado_comprobante='Vigente',
         rfc_a_cuenta_terceros=None, complemento=None, uuid=None
     ):
 
@@ -27,13 +27,8 @@ class SolicitaDescarga(WebServiceRequest):
             'RfcACuentaTerceros': rfc_a_cuenta_terceros,
             'Complemento': complemento,
             'UUID': uuid,
+            'RfcReceptor': rfc_receptor
         }
-
-        if rfc_emisor:
-            arguments['RfcEmisor'] = rfc_emisor.upper()
-
-        if rfc_receptor:
-            arguments['RfcReceptores'] = [rfc_receptor.upper()]
 
         element_response = self.request(token, arguments)
 
